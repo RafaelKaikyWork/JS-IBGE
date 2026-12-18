@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estados Brasileiros - API IBGE</title>
+</head>
+<body>
+
+    
+    <h1>Estados Brasileiros</h1>
+    <ul id="lista-estados"></ul>
+
+    <script>
+       // URL da API de localidades do IBGE 
+        const url = 'https://servicodados.ibge.gov.br/api/v1/localidades/estados';
+
+        async function carregarEstados() {
+            try {
+                // Realizar a requisição usando API
+                const response = await fetch(url);
+
+                // Verifica se a resposta 
+                if (!response.ok) {
+                    throw new Error(`Erro na requisição: ${response.status}`);
+                }
+
+                // Converter a resposta para JSON
+                const estados = await response.json();
+
+                // Seleciona o elemento <ul> do HTML
+                const listaUl = document.getElementById('lista-estados');
+
+                // Percorrer a lista de estados 
+                estados.forEach(estado => {
+                    // Criar <li> e inserir Nome e Sigla dinamicamente
+                    const itemLi = document.createElement('li');
+                    itemLi.textContent = `${estado.nome} - ${estado.sigla}`;
+                    
+                    listaUl.appendChild(itemLi);
+                });
+
+            } catch (erro) {
+                // Tratamento de erros exibindo no console
+                console.error('Falha ao buscar os estados do IBGE:', erro);
+            }
+        }
+
+        // Executa a função ao carregar a página
+        carregarEstados();
+    </script>
+
+</body>
+</html>
